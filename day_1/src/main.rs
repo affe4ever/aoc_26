@@ -1,22 +1,21 @@
-use std::fs;
 use std::collections::HashMap;
+use std::fs;
 
 const FILE_PATH: &str = "real_input.txt";
 
 fn main() {
     println!("In file {FILE_PATH}");
 
-    let contents: String = fs::read_to_string(FILE_PATH)
-        .expect("Could not read the file");
+    let contents: String = fs::read_to_string(FILE_PATH).expect("Could not read the file");
 
-    let mut count_id: HashMap<i32, i32>  = HashMap::new();
+    let mut count_id: HashMap<i32, i32> = HashMap::new();
 
     for id in contents.split('\n') {
         let id_as_int: i32 = id.parse().unwrap();
         let val: Option<&i32> = count_id.get(&id_as_int);
         match val {
-            None    => count_id.insert(id_as_int, 1),
-            _       => count_id.insert(id_as_int, val.unwrap() + 1),
+            None => count_id.insert(id_as_int, 1),
+            _ => count_id.insert(id_as_int, val.unwrap() + 1),
         };
     }
 
@@ -28,8 +27,7 @@ fn main() {
             largest_3[i] = (*id, *count);
             smallest_3[i] = (*id, *count);
             i += 1;
-        }
-        else {
+        } else {
             let mut smallest_large = 0;
             let mut largest_small = 0;
             for j in 0..3 {
@@ -42,29 +40,23 @@ fn main() {
             }
             if *count > largest_3[smallest_large].1 {
                 largest_3[smallest_large] = (*id, *count);
-            }
-            else if *count < smallest_3[largest_small].1 {
+            } else if *count < smallest_3[largest_small].1 {
                 smallest_3[largest_small] = (*id, *count);
             }
         }
     }
-    
-    print!("The most appearing ids: {:?}\n", largest_3);
-    
-    let mut val: i32 = 1;
+
+    let mut max_val: i32 = 1;
     for (id, _count) in largest_3 {
-        val *= id;
+        max_val *= id;
     }
+    print!("The most appearing ids: {:?}\n", largest_3);
+    print!("\tMultiplied: {}\n", max_val);
 
-    print!("\tMultiplied: {}\n", val);
-
-    print!("The least appearing ids: {:?}\n", smallest_3);
-    
-    val = 1;
+    let mut min_val = 1;
     for (id, _count) in smallest_3 {
-        val *= id;
+        min_val *= id;
     }
-
-    print!("\tMultiplied: {}\n", val);
+    print!("The least appearing ids: {:?}\n", smallest_3);
+    print!("\tMultiplied: {}\n", min_val);
 }
-
