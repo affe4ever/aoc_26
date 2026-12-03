@@ -1,4 +1,6 @@
 use std::collections::HashMap;
+// there is std::collections::BTreeMap sort by key
+// probably could've been used instead
 use std::fs;
 
 const FILE_PATH: &str = "real_input.txt";
